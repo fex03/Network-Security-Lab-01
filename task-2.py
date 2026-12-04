@@ -125,7 +125,6 @@ class MyReqHandler(BaseHTTPRequestHandler):
     def do_DELETE(self):
         parsed_url = urllib.parse.urlparse(self.path)
         path = parsed_url.path
-        query = parsed_url.query
         
         if path.startswith('/notes/'):
             id_req = path[len('/notes/'):]
