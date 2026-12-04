@@ -1,7 +1,6 @@
 #TCP: Line based server
 import socket 
 import threading 
-import time
 
 HOST = "0.0.0.0"
 PORT = 9001
