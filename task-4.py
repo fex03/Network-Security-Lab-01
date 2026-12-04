@@ -1,5 +1,4 @@
 import asyncio
-import hashlib
 from quart import Quart, request, make_response
 from hypercorn.config import Config
 from hypercorn.asyncio import serve
