@@ -1,5 +1,5 @@
 from flask import Flask, request
-from ssl import create_default_context, Purpose, VerifyMode, CERT_REQUIRED
+from ssl import create_default_context, Purpose, CERT_REQUIRED
 
 PORT = 8444
 
