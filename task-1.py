@@ -75,7 +75,6 @@ def handle_client(client_socket, client_address):
                 response = "ERR"        
                 
             
-            # Temporary test response:
             client_socket.sendall(f"{response}\n".encode('ascii'))
 
     
