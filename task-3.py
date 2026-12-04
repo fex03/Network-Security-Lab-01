@@ -12,7 +12,7 @@ ctx.load_cert_chain('server.crt', 'server.key')
 
 @app.route("/")
 def hello_world():
-    return "<p>OK</p>"
+    return "OK"
 
 @app.route('/login', methods=['POST'])
 def login():
