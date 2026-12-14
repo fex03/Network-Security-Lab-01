@@ -7,3 +7,4 @@ server.key
 netsec_onion
 .vscode
 __pycache__
+.DS_store
