@@ -14,10 +14,10 @@ def handle_client(client_socket: socket.socket, client_address: tuple[str, int])
     """Handle communication with a connected client in a separate thread."""
     print(f"Sto gestendo il client: {client_address} in un thread separato")
 
-    buffer: str = ""
+    buffer = ""
 
     while(True):
-        data: bytes = client_socket.recv(4096)
+        data = client_socket.recv(4096)
         if not data:
             break
 
@@ -31,16 +31,16 @@ def handle_client(client_socket: socket.socket, client_address: tuple[str, int])
 
             print(f"Received command: {line}")
 
-            tokens: list[str] = line.split(' ', 2)
-            command: str = tokens[0]
+            tokens = line.split(' ', 2)
+            command = tokens[0]
 
-            response: str = ""
+            response = ""
 
             if command == "PING":
                 response = "PONG"
             elif command == "ECHO":
                 if len(tokens) > 1:
-                    txt: str = line.split(' ',1)[1]
+                    txt = line.split(' ',1)[1]
                     response = txt
 
             elif command == "SET":
@@ -69,7 +69,7 @@ def handle_client(client_socket: socket.socket, client_address: tuple[str, int])
 
 def main() -> None:
     """Initialize and run the multi-threaded TCP server."""
-    server: socket.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
     server.bind((HOST, PORT))
 
@@ -79,10 +79,11 @@ def main() -> None:
     while(True):
         client_socket, client_address = server.accept()
 
-        t: threading.Thread = threading.Thread(target=handle_client, args=(client_socket, client_address))
+        t = threading.Thread(target=handle_client, args=(client_socket, client_address))
         t.start()
 
         print(f"Success! New connection from: {client_address}")
-        
+
+
 if __name__ == "__main__":
     main()

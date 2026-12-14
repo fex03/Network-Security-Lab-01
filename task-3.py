@@ -1,4 +1,5 @@
-"""HTTPS: TLS, session and mTLS"""
+"""HTTPS: TLS, session and mTLS on PORT = 8443"""
+
 from flask import Flask, Response, request, make_response, abort, jsonify
 from ssl import create_default_context, Purpose, CERT_REQUIRED, SSLContext
 from typing import Any
@@ -22,13 +23,13 @@ def hello_world() -> str:
 @app.route('/login', methods=['POST'])
 def login() -> Response:
     """Authenticate credentials and set a session cookie."""
-    login: dict[str, Any] | None = request.get_json()
+    login = request.get_json()
 
     if login == None or login.get('user') == None:
         abort(401)
 
     if login.get('password') == "netsec":
-        resp: Response = make_response(jsonify({"message": "OK"}), 200)
+        resp = make_response(jsonify({"message": "OK"}), 200)
         resp.set_cookie(key='session', value=login.get('user'), secure=True, httponly=True)
         return resp
     else:
@@ -38,11 +39,11 @@ def login() -> Response:
 @app.route('/me', methods=['GET'])
 def me() -> Response:
     """Return the authenticated user from the session cookie."""
-    user: str | None = request.cookies.get('session')
+    user = request.cookies.get('session')
     if user == None:
         abort(401)
     else:
-        resp: Response = make_response(jsonify({"user": user}), 200)
+        resp = make_response(jsonify({"user": user}), 200)
         return resp
 
 

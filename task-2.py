@@ -15,18 +15,18 @@ class MyReqHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         """Handle incoming HTTP GET requests."""
-        parsed_url: urllib.parse.ParseResult = urllib.parse.urlparse(self.path)
-        path: str = parsed_url.path
-        query: str = parsed_url.query
+        parsed_url = urllib.parse.urlparse(self.path)
+        path = parsed_url.path
+        query = parsed_url.query
 
         if path == '/':
             self.send_response(200)
             self.end_headers()
 
         elif path == '/echo':
-            params: dict[str, list[str]] = urllib.parse.parse_qs(query)
+            params = urllib.parse.parse_qs(query)
 
-            text: str = ""
+            text = ""
 
             if 'msg' in params:
                 text = params['msg'][0]
@@ -35,24 +35,24 @@ class MyReqHandler(BaseHTTPRequestHandler):
             self.send_header('Content-Type', 'application/json')
             self.end_headers()
 
-            response_data: dict[str, str] = {"msg": text}
+            response_data = {"msg": text}
             self.wfile.write(json.dumps(response_data).encode('utf-8'))
 
         elif path.startswith('/notes/'):
-            id_req: str = path[len('/notes/'):]
+            id_req = path[len('/notes/'):]
 
             if not id_req.isdigit() or int(id_req) not in MyReqHandler._notes_db:
                 self.send_response(404)
                 self.end_headers()
                 return
 
-            note_id: int = int(id_req)
+            note_id = int(id_req)
 
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
             self.end_headers()
 
-            note_response: dict[str, int | str] = {"id": note_id, "text": MyReqHandler._notes_db[note_id]}
+            note_response = {"id": note_id, "text": MyReqHandler._notes_db[note_id]}
             self.wfile.write(json.dumps(note_response).encode('utf-8'))
 
         else:
@@ -61,8 +61,8 @@ class MyReqHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         """Handle incoming HTTP POST requests to create a new note."""
-        parsed_url: urllib.parse.ParseResult = urllib.parse.urlparse(self.path)
-        path: str = parsed_url.path
+        parsed_url = urllib.parse.urlparse(self.path)
+        path = parsed_url.path
 
         if path != '/notes':
             self.send_response(404)
@@ -70,14 +70,14 @@ class MyReqHandler(BaseHTTPRequestHandler):
             return
 
         else:
-            content_type: str | None = self.headers.get('Content-Type')
+            content_type = self.headers.get('Content-Type')
             if content_type != 'application/json':
                 self.send_response(415)
                 self.end_headers()
                 return
 
-            content_length: int = int(self.headers.get('Content-Length', 0))
-            body_bytes: bytes = self.rfile.read(content_length)
+            content_length = int(self.headers.get('Content-Length', 0))
+            body_bytes = self.rfile.read(content_length)
 
             try:
                 data = json.loads(body_bytes.decode('utf-8'))
@@ -91,7 +91,7 @@ class MyReqHandler(BaseHTTPRequestHandler):
                 self.end_headers()
                 return
 
-        note_id: int = MyReqHandler._next_note_id
+        note_id = MyReqHandler._next_note_id
         MyReqHandler._notes_db[note_id] = data['text']
 
         MyReqHandler._next_note_id += 1
@@ -99,16 +99,16 @@ class MyReqHandler(BaseHTTPRequestHandler):
         self.send_header('Content-type', 'application/json')
         self.end_headers()
 
-        response_data: dict[str, int] = {"id": note_id}
+        response_data = {"id": note_id}
         self.wfile.write(json.dumps(response_data).encode('utf-8'))
 
     def do_DELETE(self) -> None:
         """Handle incoming HTTP DELETE requests to remove an existing note."""
-        parsed_url: urllib.parse.ParseResult = urllib.parse.urlparse(self.path)
-        path: str = parsed_url.path
+        parsed_url = urllib.parse.urlparse(self.path)
+        path = parsed_url.path
 
         if path.startswith('/notes/'):
-            id_req: str = path[len('/notes/'):]
+            id_req = path[len('/notes/'):]
 
             if not id_req.isdigit() or int(id_req) not in MyReqHandler._notes_db:
                 self.send_response(404)
@@ -129,7 +129,7 @@ class MyReqHandler(BaseHTTPRequestHandler):
         """Send and log an HTTP error response, returning 405 for unsupported 
         methods on notes routes."""
         if code == 501:
-            path: str = urllib.parse.urlparse(self.path).path
+            path = urllib.parse.urlparse(self.path).path
             if path == '/notes' or path.startswith('/notes/'):
                 self.send_response(405)
                 self.end_headers()
@@ -140,7 +140,7 @@ class MyReqHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     """Instantiate and run the HTTP server."""
-    server: HTTPServer = HTTPServer(('', PORT), MyReqHandler)
+    server = HTTPServer(('', PORT), MyReqHandler)
     print(f"Server is listening on port {PORT}...")
 
     server.serve_forever()
